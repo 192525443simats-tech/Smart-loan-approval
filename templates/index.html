@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Loan Approval System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #aaa;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Smart Loan Approval</h1>
+
+    <form method="POST">
+
+        <label>Annual Income</label>
+        <input type="number" name="income" required>
+
+        <label>Credit Score</label>
+        <input type="number" name="credit_score" required>
+
+        <label>Employment Status</label>
+
+        <select name="employment" required>
+            <option value="Employed">Employed</option>
+            <option value="Unemployed">Unemployed</option>
+        </select>
+
+        <label>Loan Amount</label>
+        <input type="number" name="loan_amount" required>
+
+        <label>Repayment History</label>
+
+        <select name="repayment" required>
+            <option value="Good">Good</option>
+            <option value="Average">Average</option>
+            <option value="Poor">Poor</option>
+        </select>
+
+        <button type="submit">
+            Check Loan Approval
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+        <div class="result">
+            {{ prediction }}
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
